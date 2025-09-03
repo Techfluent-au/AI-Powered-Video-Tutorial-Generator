@@ -12,3 +12,5 @@ Pillow==9.5.0
 pygoogle-image==1.0.0
 uvicorn==0.22.0
 python-dotenv==1.0.0
+celery==5.3.6
+redis==5.0.1

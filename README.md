@@ -77,16 +77,40 @@ NEXT_PUBLIC_BASIC_AUTH_USERNAME=myusername
 NEXT_PUBLIC_BASIC_AUTH_PASSWORD=mypassword
 ```
 
-# 🔌 How to use
+### ⚙️ Additional Requirements: Redis
+This project now uses Celery for asynchronous task processing, which requires a message broker. The recommended broker is Redis.
 
-Open up a terminal and go to frontend/topic2explanation
+- **Install Redis**: Follow the official instructions for your operating system at [redis.io/docs/getting-started/](https://redis.io/docs/getting-started/).
+- **Run Redis**: Start the Redis server. By default, it runs on `localhost:6379`.
+
+# 🔌 How to use
+The application now consists of three main components that need to be running simultaneously: the Frontend, the Backend API (FastAPI), and the Backend Worker (Celery).
+
+### 1. Run the Frontend
+Open a terminal and navigate to the frontend directory:
 ```sh
+cd frontend/topic2explanation
 npm run dev
 ```
-Open up another terminal and go to backend
+The frontend will be available at `http://localhost:3000`.
+
+### 2. Run the Backend API
+Open a second terminal and navigate to the backend directory. Make sure your Python virtual environment is activated.
 ```sh
-uvicorn main:app
+cd backend
+source .venv/bin/activate  # Or .venv\Scripts\activate on Windows
+uvicorn main:app --reload
 ```
+The API server will be available at `http://localhost:8000`.
+
+### 3. Run the Backend Worker
+Open a third terminal and navigate to the backend directory. Make sure your Python virtual environment is activated.
+```sh
+cd backend
+source .venv/bin/activate  # Or .venv\Scripts\activate on Windows
+celery -A tasks worker --loglevel=info
+```
+The Celery worker will connect to Redis and wait for video generation tasks from the API.
 
 
 # 🎨 Customizability 

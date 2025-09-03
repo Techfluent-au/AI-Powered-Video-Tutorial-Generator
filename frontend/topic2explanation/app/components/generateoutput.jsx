@@ -4,9 +4,7 @@ export const generateOutput = async (
   age,
   creative,
   humour,
-  characterName,
-  setLoading,
-  setVideoUrl
+  characterName
 ) => {
   const headers = new Headers();
   headers.append("Content-Type", "application/json");
@@ -25,6 +23,7 @@ export const generateOutput = async (
 
   const apiUrl =
     process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/videoCreate";
+
   const response = await fetch(apiUrl, {
     method: "POST",
     body: body,
@@ -32,12 +31,10 @@ export const generateOutput = async (
   });
 
   if (response.ok) {
-    const blob = await response.blob();
-    const videoUrl = URL.createObjectURL(blob);
-    setVideoUrl(videoUrl);
-    console.log("Success");
+    const data = await response.json();
+    return data.task_id;
   } else {
-    console.log("Error:", response.statusText);
+    console.error("Error starting task:", response.statusText);
+    return null;
   }
-  setLoading(false);
 };

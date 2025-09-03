@@ -6,9 +6,13 @@ export default function Box1(props) {
   const handleMessageChange = (e) => {
     props.setMessage(e.target.value);
   };
+
   const handleClick = () => {
-    props.setLoading(true);
+    props.startJob();
   };
+
+  const isLoading = props.jobStatus === 'pending';
+
   return (
     <div>
       <div className="flex mt-2 ml-4">
@@ -17,14 +21,14 @@ export default function Box1(props) {
           type="text"
           value={props.message}
           onChange={handleMessageChange}
+          disabled={isLoading}
         />
-        {!props.loading ? (
-          <button className="ml-2 rounded mr-6">
+        {!isLoading ? (
+          <button className="ml-2 rounded mr-6" onClick={handleClick}>
             <Image
               src={send}
-              alt=""
+              alt="Start Generation"
               className="h-12 w-12 hover:scale-125 hover:rotate-180 transition ease-in-out delay-150"
-              onClick={handleClick}
             />
           </button>
         ) : (
@@ -46,7 +50,12 @@ export default function Box1(props) {
           </svg>
         )}
       </div>
-      {props.videoUrl != "" ? (
+
+      {props.statusMessage && (
+        <p className="text-center mt-2 text-gray-400">{props.statusMessage}</p>
+      )}
+
+      {props.videoUrl && props.jobStatus === 'success' ? (
         <video
           src={props.videoUrl}
           controls
