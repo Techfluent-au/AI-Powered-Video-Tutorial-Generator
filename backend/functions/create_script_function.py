@@ -1,7 +1,6 @@
+import os
 from langchain.llms import Cohere
 from langchain import PromptTemplate, LLMChain
-import json
-import random
 
 
 def create_script(topic_name, level_of_explanation, age, creativity_level, humour_level):
@@ -20,12 +19,13 @@ def create_script(topic_name, level_of_explanation, age, creativity_level, humou
 
     humour_string = "" if humour_level < 4 else "Be a little humorous while explaining the concepts." if humour_level < 7 else "Be funny and add jokes while explaining the concepts to make it more fun to learn."
 
-    # Randomly select an API key
-    selected_key = json.load(open('apikeys.json', 'r'))['api_keys'][random.randint(
-        0, len(json.load(open('apikeys.json', 'r'))['api_keys'])-1)]
+    # Get Cohere API key from environment
+    cohere_api_key = os.environ.get("COHERE_API_KEY")
+    if not cohere_api_key:
+        raise ValueError("COHERE_API_KEY environment variable not set")
 
     # Initialise model
-    llm = Cohere(cohere_api_key=selected_key,
+    llm = Cohere(cohere_api_key=cohere_api_key,
                  model='command', temperature=1.2, max_tokens=1700)
 
     # create the template string

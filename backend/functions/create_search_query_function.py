@@ -1,16 +1,16 @@
-import json
-import random
+import os
 from langchain.llms import Cohere
 from langchain import PromptTemplate, LLMChain
 
 
 def create_search_query(text):
-    # Randomly select an API key
-    selected_key = json.load(open('apikeys.json', 'r'))['api_keys'][random.randint(
-        0, len(json.load(open('apikeys.json', 'r'))['api_keys'])-1)]
+    # Get Cohere API key from environment
+    cohere_api_key = os.environ.get("COHERE_API_KEY")
+    if not cohere_api_key:
+        raise ValueError("COHERE_API_KEY environment variable not set")
 
     # Initialise model
-    llm = Cohere(cohere_api_key=selected_key,
+    llm = Cohere(cohere_api_key=cohere_api_key,
                  model='command-xlarge-beta', temperature=1.2, max_tokens=100, stop=['\n\n'])
 
     # create the template string

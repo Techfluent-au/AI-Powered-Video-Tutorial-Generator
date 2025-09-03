@@ -44,7 +44,38 @@ pip install -r requirements.txt
 
 Also install sadtalker(https://github.com/OpenTalker/SadTalker#%EF%B8%8F-1-installation), the sadtalker directory must be inside backend. Run the sadtalker webui once so that the venv environment is created.
 
-Add your Cohere API key to backend/apikeys.json
+### 🔑 Environment Variables
+This project uses environment variables for configuration. You will need to create `.env` files for both the backend and frontend.
+
+**Backend Setup**
+1. Navigate to the `backend` directory.
+2. Create a copy of `.env.example` and name it `.env`.
+3. Open the `.env` file and add your Cohere API key.
+```sh
+# backend/.env
+
+# Basic Authentication Credentials
+BASIC_AUTH_USERNAME=myusername
+BASIC_AUTH_PASSWORD=mypassword
+
+# Cohere API Key
+COHERE_API_KEY=your_cohere_api_key_here
+```
+
+**Frontend Setup**
+1. Navigate to the `frontend/topic2explanation` directory.
+2. Create a copy of `.env.local.example` and name it `.env.local`.
+3. The default values in this file should work for local development.
+```sh
+# frontend/topic2explanation/.env.local
+
+# The full URL to the backend's /videoCreate endpoint
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/videoCreate
+
+# Basic Authentication credentials for the backend
+NEXT_PUBLIC_BASIC_AUTH_USERNAME=myusername
+NEXT_PUBLIC_BASIC_AUTH_PASSWORD=mypassword
+```
 
 # 🔌 How to use
 
